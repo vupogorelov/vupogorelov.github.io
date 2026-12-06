@@ -16,34 +16,80 @@
         --pale: #e4eee9;
         --night: #14201e;
       }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font: 17px/1.58 Georgia, "Times New Roman", serif;
+        font:
+          17px/1.58 Georgia,
+          "Times New Roman",
+          serif;
       }
-      a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+      a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: auto;
+      }
       .top {
-        position: sticky; top: 0; z-index: 10;
+        position: sticky;
+        top: 0;
+        z-index: 10;
         background: rgba(246, 244, 238, 0.94);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
       nav {
-        min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
-        font: 13px Arial, sans-serif;
+        min-height: 64px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        font:
+          13px Arial,
+          sans-serif;
       }
-      .name { font: 700 16px Georgia, serif; text-decoration: none; }
+      .name {
+        font:
+          700 16px Georgia,
+          serif;
+        text-decoration: none;
+      }
       .menu-toggle {
-        display: none; width: 42px; height: 42px; padding: 11px;
-        border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+        display: none;
+        width: 42px;
+        height: 42px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
       }
-      .menu-toggle span { display: block; height: 2px; margin: 4px 0; background: currentColor; }
-      .links { display: flex; gap: 17px; flex-wrap: wrap; justify-content: end; }
-      .links a { text-decoration: none; color: var(--muted); }
+      .menu-toggle span {
+        display: block;
+        height: 2px;
+        margin: 4px 0;
+        background: currentColor;
+      }
+      .links {
+        display: flex;
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: end;
+      }
+      .links a {
+        text-decoration: none;
+        color: var(--muted);
+      }
       .hero {
         padding: 82px 0 70px;
         background: linear-gradient(115deg, #e0eee7, #f6f4ee 62%, #eee9df);
@@ -52,130 +98,581 @@
       .hero-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 320px;
-        grid-template-areas: "copy photo" "proof photo";
-        align-items: center; gap: 12px 64px;
+        grid-template-areas:
+          "copy photo"
+          "proof photo";
+        align-items: center;
+        gap: 12px 64px;
       }
-      .hero-copy { grid-area: copy; max-width: 720px; }
-      .hero-proof { grid-area: proof; max-width: 720px; }
+      .hero-copy {
+        grid-area: copy;
+        max-width: 720px;
+      }
+      .hero-proof {
+        grid-area: proof;
+        max-width: 720px;
+      }
       .eyebrow {
-        margin: 0 0 15px; color: var(--green);
-        font: 700 12px/1.2 Arial, sans-serif; letter-spacing: 0.13em; text-transform: uppercase;
+        margin: 0 0 15px;
+        color: var(--green);
+        font:
+          700 12px/1.2 Arial,
+          sans-serif;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
       }
-      h1 { margin: 0; font-size: clamp(42px, 7vw, 78px); font-weight: normal; line-height: 0.98; letter-spacing: -0.055em; }
-      h2 { margin: 0 0 28px; font-size: clamp(31px, 4vw, 46px); font-weight: normal; line-height: 1.05; letter-spacing: -0.04em; }
-      h3 { margin: 0 0 9px; font-size: 25px; font-weight: normal; line-height: 1.12; }
-      h4 { margin: 20px 0 10px; font: 700 14px Arial, sans-serif; }
-      .lead { max-width: 750px; margin: 24px 0 0; font-size: clamp(19px, 2.3vw, 27px); line-height: 1.38; }
-      .quote { margin: 19px 0 0; color: var(--muted); font-style: italic; }
-      .hero-copy .eyebrow { margin-bottom: 20px; }
-      .hero-copy .quote:last-of-type { padding-left: 15px; border-left: 2px solid var(--green); }
-      .carousel { grid-area: photo; position: relative; max-width: 320px; width: 100%; margin: 0 auto; }
-      .slides { position: relative; min-height: 420px; overflow: hidden; background: #b9cad0; }
-      .slide { display: none; min-height: 420px; }
-      .slide.active { display: block; }
-      .slide img { display: block; width: 100%; height: 420px; object-fit: cover; object-position: center top; }
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 7vw, 78px);
+        font-weight: normal;
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+      h2 {
+        margin: 0 0 28px;
+        font-size: clamp(31px, 4vw, 46px);
+        font-weight: normal;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+      h3 {
+        margin: 0 0 9px;
+        font-size: 25px;
+        font-weight: normal;
+        line-height: 1.12;
+      }
+      h4 {
+        margin: 20px 0 10px;
+        font:
+          700 14px Arial,
+          sans-serif;
+      }
+      .lead {
+        max-width: 750px;
+        margin: 24px 0 0;
+        font-size: clamp(19px, 2.3vw, 27px);
+        line-height: 1.38;
+      }
+      .quote {
+        margin: 19px 0 0;
+        color: var(--muted);
+        font-style: italic;
+      }
+      .hero-copy .eyebrow {
+        margin-bottom: 20px;
+      }
+      .hero-copy .quote:last-of-type {
+        padding-left: 15px;
+        border-left: 2px solid var(--green);
+      }
+      .photo-slot {
+        min-height: 230px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        border: 1px dashed #77938a;
+        background: rgba(255, 255, 255, 0.45);
+        color: #49655c;
+        text-align: center;
+        font:
+          12px/1.45 Arial,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .carousel {
+        grid-area: photo;
+        position: relative;
+        max-width: 320px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .slides {
+        position: relative;
+        min-height: 420px;
+        overflow: hidden;
+        background: #b9cad0;
+      }
+      .slide {
+        display: none;
+        min-height: 420px;
+      }
+      .slide.active {
+        display: block;
+      }
+      .slide img {
+        display: block;
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .slide-placeholder {
+        height: 420px;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        border: 1px dashed #77938a;
+        background: rgba(255, 255, 255, 0.45);
+        color: #49655c;
+        text-align: center;
+        font:
+          12px/1.45 Arial,
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
       .carousel-button {
-        position: absolute; top: calc(50% - 24px); z-index: 1; width: 40px; height: 48px; border: 0;
-        background: rgba(20, 32, 30, 0.78); color: #fff; cursor: pointer; font: 27px/1 Arial;
+        position: absolute;
+        top: calc(50% - 24px);
+        z-index: 1;
+        width: 40px;
+        height: 48px;
+        border: 0;
+        background: rgba(20, 32, 30, 0.78);
+        color: #fff;
+        cursor: pointer;
+        font: 27px/1 Arial;
       }
-      .carousel-button:hover { background: var(--green); }
-      .carousel-button.prev { left: 0; }
-      .carousel-button.next { right: 0; }
-      .dots { display: flex; justify-content: center; gap: 7px; padding: 11px; background: var(--card); }
-      .dot { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 50%; background: #a9bbb4; cursor: pointer; }
-      .dot.active { background: var(--green); transform: scale(1.25); }
+      .carousel-button:hover {
+        background: var(--green);
+      }
+      .carousel-button.prev {
+        left: 0;
+      }
+      .carousel-button.next {
+        right: 0;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        padding: 11px;
+        background: var(--card);
+      }
+      .dot {
+        width: 5px;
+        height: 5px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #a9bbb4;
+        cursor: pointer;
+      }
+      .dot.active {
+        background: var(--green);
+        transform: scale(1.25);
+      }
       .button {
-        display: inline-block; margin-top: 29px; padding: 14px 20px;
-        background: var(--green); color: #fff; text-decoration: none;
-        font: 700 14px Arial, sans-serif; border-radius: 2px;
+        display: inline-block;
+        margin-top: 29px;
+        padding: 14px 20px;
+        background: var(--green);
+        color: #fff;
+        text-decoration: none;
+        font:
+          700 14px Arial,
+          sans-serif;
+        border-radius: 2px;
       }
-      section { padding: 76px 0; }
-      section + section { border-top: 1px solid var(--line); }
+      section {
+        padding: 76px 0;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
       .has-scroll-reveal .scroll-reveal {
-        opacity: 0; transform: translateY(18px);
-        transition: opacity 520ms ease-out, transform 520ms cubic-bezier(0.2, 0, 0, 1);
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 520ms ease-out,
+          transform 520ms cubic-bezier(0.2, 0, 0, 1);
         transition-delay: var(--reveal-delay, 0ms);
       }
-      .has-scroll-reveal .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
-      @media (prefers-reduced-motion: reduce) {
-        .has-scroll-reveal .scroll-reveal { opacity: 1; transform: none; transition: none; }
+      .has-scroll-reveal .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
       }
-      .numbers { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--card); }
-      .metric { padding: 27px; min-height: 160px; border-right: 1px solid var(--line); }
-      .metric:last-child { border: 0; }
-      .metric:first-child { background: var(--green); color: #fff; }
-      .metric b { display: block; color: var(--green); font-size: clamp(40px, 4.5vw, 58px); font-weight: normal; line-height: 1; letter-spacing: -0.07em; }
-      .metric span { display: block; margin-top: 13px; color: var(--ink); font: 14px/1.35 Arial, sans-serif; }
-      .metric:first-child b, .metric:first-child span { color: #fff; }
-      .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
-      .card { padding: 27px; border: 1px solid var(--line); background: var(--card); }
-      .card p { margin: 0; color: var(--muted); }
-      .note { margin-top: 25px; padding: 23px 26px; border-left: 3px solid var(--green); background: var(--pale); }
-      .note p { margin: 8px 0; }
-      .timeline { border-top: 1px solid var(--line); }
-      .role { display: grid; grid-template-columns: 180px 1fr; gap: 37px; padding: 34px 0; border-bottom: 1px solid var(--line); }
-      .role h3 { color: var(--green); font-size: 27px; margin-bottom: 13px; }
-      .role-meta { color: var(--muted); font: 13px/1.45 Arial, sans-serif; }
-      .role-meta b { display: inline-block; margin: 0 0 11px; padding: 5px 9px; background: var(--pale); color: var(--green); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-      .role .summary { margin: 0 0 13px; color: var(--muted); }
-      .role .highlight { border-left: 3px solid var(--green); }
-      ul, ol { margin: 0; padding-left: 21px; }
-      li + li { margin-top: 7px; }
-      .highlight { margin: 18px 0 0; padding: 16px 19px; background: #eef3f0; }
-      details { margin-top: 18px; }
-      summary { padding: 15px 0; cursor: pointer; color: var(--green); font: 700 14px Arial, sans-serif; list-style: none; }
-      summary::-webkit-details-marker { display: none; }
-      summary:after { content: "+"; float: right; font-size: 20px; font-weight: normal; }
-      details[open] summary:after { content: "−"; }
-      details > div { padding: 0 0 20px; }
-      .education { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 62px; }
-      .mentors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-      .mentor { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start; padding: 20px; border: 1px solid var(--line); background: var(--card); }
-      .mentor .photo-slot { display: block; width: 110px; height: 125px; min-height: 125px; padding: 0; border: 0; object-fit: cover; object-position: center; }
-      .mentor p { margin: 0; color: var(--muted); font-size: 15px; }
-      .feedback-audio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
-      .audio-review { min-width: 0; padding: 22px; border: 1px solid var(--line); background: var(--card); }
-      .audio-review h3 { margin-bottom: 20px; font-size: 19px; }
-      .audio-review audio { display: block; width: 100%; height: 42px; }
-      .written-feedback { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; gap: 14px; margin: 34px auto 0; max-width: 1000px; }
-      .written-feedback img { display: block; width: auto; max-width: 100%; height: auto; justify-self: center; border: 1px solid var(--line); border-radius: 8px; }
-      .contact { background: var(--night); color: #faf8f1; }
-      .contact p { max-width: 630px; margin: 0; color: #c9d5cf; font-size: 19px; }
-      .contact .button { background: #d8e9e1; color: #164a3f; }
-      .resume-download { display: flex; justify-content: center; align-items: center; gap: 11px; padding: 22px 16px; background: var(--paper); }
-      .resume-download a { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font: 700 14px Arial, sans-serif; text-decoration: none; }
-      .resume-download a:hover { text-decoration: underline; text-underline-offset: 4px; }
-      .resume-download svg { width: 25px; height: 29px; flex: none; }
-      footer { padding: 19px 0; background: #101916; color: #9eafa9; font: 12px Arial, sans-serif; }
+      @media (prefers-reduced-motion: reduce) {
+        .has-scroll-reveal .scroll-reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+      .numbers {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .metric {
+        padding: 27px;
+        min-height: 160px;
+        border-right: 1px solid var(--line);
+      }
+      .metric:last-child {
+        border: 0;
+      }
+      .metric:first-child {
+        background: var(--green);
+        color: #fff;
+      }
+      .metric b {
+        display: block;
+        color: var(--green);
+        font-size: clamp(40px, 4.5vw, 58px);
+        font-weight: normal;
+        line-height: 1;
+        letter-spacing: -0.07em;
+      }
+      .metric span {
+        display: block;
+        margin-top: 13px;
+        color: var(--ink);
+        font:
+          14px/1.35 Arial,
+          sans-serif;
+      }
+      .metric:first-child b,
+      .metric:first-child span {
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+      }
+      .card {
+        padding: 27px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 25px;
+        padding: 23px 26px;
+        border-left: 3px solid var(--green);
+        background: var(--pale);
+      }
+      .note p {
+        margin: 8px 0;
+      }
+      .timeline {
+        border-top: 1px solid var(--line);
+      }
+      .role {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 37px;
+        padding: 34px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .role h3 {
+        color: var(--green);
+        font-size: 27px;
+        margin-bottom: 13px;
+      }
+      .role-meta {
+        color: var(--muted);
+        font:
+          13px/1.45 Arial,
+          sans-serif;
+      }
+      .role-meta b {
+        display: inline-block;
+        margin: 0 0 11px;
+        padding: 5px 9px;
+        background: var(--pale);
+        color: var(--green);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .role .summary {
+        margin: 0 0 13px;
+        color: var(--muted);
+      }
+      .role .highlight {
+        border-left: 3px solid var(--green);
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 21px;
+      }
+      li + li {
+        margin-top: 7px;
+      }
+      .highlight {
+        margin: 18px 0 0;
+        padding: 16px 19px;
+        background: #eef3f0;
+      }
+      details {
+        margin-top: 18px;
+      }
+      summary {
+        padding: 15px 0;
+        cursor: pointer;
+        color: var(--green);
+        font:
+          700 14px Arial,
+          sans-serif;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        float: right;
+        font-size: 20px;
+        font-weight: normal;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details > div {
+        padding: 0 0 20px;
+      }
+      .education {
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 62px;
+      }
+      .mentors {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .mentor {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .mentor .photo-slot {
+        display: block;
+        width: 110px;
+        height: 125px;
+        min-height: 125px;
+        padding: 0;
+        border: 0;
+        object-fit: cover;
+        object-position: center;
+      }
+      .mentor p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .feedback-audio,
+      .written-feedback {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 17px;
+      }
+      .audio-review {
+        min-width: 0;
+        padding: 22px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .audio-review h3 {
+        margin-bottom: 20px;
+        font-size: 19px;
+      }
+      .audio-review audio {
+        display: block;
+        width: 100%;
+        height: 42px;
+      }
+      .written-feedback {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        align-items: start;
+        gap: 14px;
+        margin: 34px auto 0;
+        max-width: 1000px;
+      }
+      .written-feedback img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        justify-self: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .contact {
+        background: var(--night);
+        color: #faf8f1;
+      }
+      .contact p {
+        max-width: 630px;
+        margin: 0;
+        color: #c9d5cf;
+        font-size: 19px;
+      }
+      .contact .button {
+        background: #d8e9e1;
+        color: #164a3f;
+      }
+      .resume-download {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 11px;
+        padding: 22px 16px;
+        background: var(--paper);
+      }
+      .resume-download a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        font:
+          700 14px Arial,
+          sans-serif;
+        text-decoration: none;
+      }
+      .resume-download a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .resume-download svg {
+        width: 25px;
+        height: 29px;
+        flex: none;
+      }
+      footer {
+        padding: 19px 0;
+        background: #101916;
+        color: #9eafa9;
+        font:
+          12px Arial,
+          sans-serif;
+      }
       @media (max-width: 760px) {
-        nav { position: relative; }
-        .wrap { width: min(100% - 32px, 1120px); }
-        .menu-toggle { display: block; }
-        .links { display: none; position: absolute; top: 100%; right: -16px; left: -16px; z-index: 2; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
-        .links.is-open { display: grid; grid-template-columns: 1fr; gap: 0; justify-content: stretch; text-align: center; }
-        .links a { padding: 12px 0; border-top: 1px solid var(--line); }
-        .hero { padding: 52px 0 48px; }
-        .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eyebrow" "title" "name" "photo" "description" "proof"; gap: 16px; }
-        .hero-copy { display: contents; }
-        .hero-copy > .eyebrow { grid-area: eyebrow; }
-        .hero-copy h1 { grid-area: title; }
-        .hero-name { grid-area: name; }
-        .hero-description { grid-area: description; }
-        .carousel { justify-self: center; max-width: 320px; margin: 0 auto; }
-        .slides, .slide { min-height: 360px; }
-        .slide img { height: 360px; }
-        .education { grid-template-columns: 1fr; gap: 30px; }
-        .numbers { grid-template-columns: repeat(2, 1fr); }
-        .metric:nth-child(2) { border-right: 0; }
-        .metric:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
-        .role { grid-template-columns: 1fr; gap: 13px; }
-        .grid, .mentors, .feedback-audio, .written-feedback { grid-template-columns: 1fr; }
-        section { padding: 57px 0; }
+        nav {
+          position: relative;
+        }
+        .wrap {
+          width: min(100% - 32px, 1120px);
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          right: -16px;
+          left: -16px;
+          z-index: 2;
+          padding: 8px 16px;
+          border-bottom: 1px solid var(--line);
+          background: var(--paper);
+        }
+        .links.is-open {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0;
+          justify-content: stretch;
+          text-align: center;
+        }
+        .links a {
+          padding: 12px 0;
+          border-top: 1px solid var(--line);
+        }
+        .hero {
+          padding: 52px 0 48px;
+        }
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas:
+            "eyebrow"
+            "title"
+            "name"
+            "photo"
+            "description"
+            "proof";
+          gap: 16px;
+        }
+        .hero-copy {
+          display: contents;
+        }
+        .hero-copy > .eyebrow {
+          grid-area: eyebrow;
+        }
+        .hero-copy h1 {
+          grid-area: title;
+        }
+        .hero-name {
+          grid-area: name;
+        }
+        .hero-description {
+          grid-area: description;
+        }
+        .carousel {
+          justify-self: center;
+          max-width: 320px;
+          margin: 0 auto;
+        }
+        .slides,
+        .slide {
+          min-height: 360px;
+        }
+        .slide img,
+        .slide-placeholder {
+          height: 360px;
+        }
+        .education {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .numbers {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metric:nth-child(2) {
+          border-right: 0;
+        }
+        .metric:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+        .role {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .grid,
+        .mentors,
+        .feedback-audio,
+        .written-feedback {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 57px 0;
+        }
       }
       @media (max-width: 430px) {
-        .numbers { grid-template-columns: 1fr; }
-        .metric, .metric:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
-        .metric:last-child { border: 0; }
+        .numbers {
+          grid-template-columns: 1fr;
+        }
+        .metric,
+        .metric:nth-child(2) {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .metric:last-child {
+          border: 0;
+        }
       }
     </style>
   </head>
@@ -183,11 +680,20 @@
     <header class="top">
       <nav class="wrap" aria-label="Навигация">
         <a class="name" href="#top">Владислав Погорелов</a>
-        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-links">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="site-links"
+        >
           <span></span><span></span><span></span>
         </button>
         <div class="links" id="site-links">
-          <a href="#results">Результаты</a><a href="#expertise">Экспертиза</a><a href="#experience">Опыт</a><a href="#education">Образование</a><a href="#mentors">Окружение</a><a href="#feedback">Отзывы</a><a href="#contacts">Контакты</a>
+          <a href="#results">Результаты</a><a href="#expertise">Экспертиза</a
+          ><a href="#experience">Опыт</a><a href="#education">Образование</a
+          ><a href="#mentors">Окружение</a><a href="#feedback">Отзывы</a
+          ><a href="#contacts">Контакты</a>
         </div>
       </nav>
     </header>
@@ -198,18 +704,35 @@
             <p class="eyebrow">управленец · бизнес-консультант</p>
             <h1>Коммерческое развитие, управление, IT и аналитика — системно</h1>
             <p class="lead hero-name">Владислав Погорелов</p>
-            <p class="lead hero-description">Более 20 лет в развитии B2B-компаний: создание отделов продаж, клиентский сервис и техническая поддержка, стратегический маркетинг, обучение команд, финансовый учёт, бизнес-аналитика, стратегическое планирование.</p>
+            <p class="lead hero-description">
+              Более 20 лет в развитии B2B-компаний: создание отделов продаж, клиентский сервис и
+              техническая поддержка, стратегический маркетинг, обучение команд, финансовый учёт,
+              бизнес-аналитика, стратегическое планирование.
+            </p>
           </div>
           <div class="carousel" aria-label="Фотографии Владислава Погорелова">
             <div class="slides">
-              <div class="slide active"><img src="assets/me1.jpg" alt="Владислав Погорелов" /></div>
-              <div class="slide"><img src="assets/me2.jpg" alt="Владислав Погорелов" /></div>
-              <div class="slide"><img src="assets/me3.jpg" alt="Владислав Погорелов" /></div>
-              <div class="slide"><img src="assets/me4.jpg" alt="Владислав Погорелов" /></div>
-              <div class="slide"><img src="assets/me5.jpg" alt="Владислав Погорелов" /></div>
+              <div class="slide active">
+                <img src="assets/me1.png" alt="Владислав Погорелов" />
+              </div>
+              <div class="slide">
+                <img src="assets/me2.png" alt="Владислав Погорелов" />
+              </div>
+              <div class="slide">
+                <img src="assets/me3.jpg" alt="Владислав Погорелов" />
+              </div>
+              <div class="slide">
+                <img src="assets/me4.png" alt="Владислав Погорелов" />
+              </div>
+              <div class="slide">
+                <img src="assets/me5.png" alt="Владислав Погорелов" />
+              </div>
             </div>
-            <button class="carousel-button prev" type="button" aria-label="Предыдущая фотография">‹</button>
-            <button class="carousel-button next" type="button" aria-label="Следующая фотография">›</button>
+            <button class="carousel-button prev" type="button" aria-label="Предыдущая фотография">
+              ‹</button
+            ><button class="carousel-button next" type="button" aria-label="Следующая фотография">
+              ›
+            </button>
             <div class="dots" aria-label="Выбор фотографии">
               <button class="dot active" type="button" aria-label="Фотография 1"></button>
               <button class="dot" type="button" aria-label="Фотография 2"></button>
@@ -219,9 +742,16 @@
             </div>
           </div>
           <div class="hero-proof">
-            <p class="quote">Кросс-компетенции на стыке юриспруденции, IT-разработки и психологии. Бизнес-консультант, спикер, участник экспертных и бизнес-сообществ.</p>
-            <p class="quote">«Нет ничего невозможного, если действовать смело, системно, этично».</p>
-            <a class="button" href="https://t.me/vladwv" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+            <p class="quote">
+              Кросс-компетенции на стыке юриспруденции, IT-разработки и психологии.
+              Бизнес-консультант, спикер, участник экспертных и бизнес-сообществ.
+            </p>
+            <p class="quote">
+              «Нет ничего невозможного, если действовать смело, системно, этично».
+            </p>
+            <a class="button" href="https://t.me/vladwv" target="_blank" rel="noopener noreferrer"
+              >Написать в Telegram</a
+            >
           </div>
         </div>
       </section>
@@ -231,7 +761,9 @@
           <h2>Результаты в цифрах</h2>
           <div class="numbers">
             <article class="metric"><b>300%</b><span>рост продаж три года подряд</span></article>
-            <article class="metric"><b>86%</b><span>повторных продаж в клиентском сервисе</span></article>
+            <article class="metric">
+              <b>86%</b><span>повторных продаж в клиентском сервисе</span>
+            </article>
             <article class="metric"><b>94%</b><span>NPS клиентского сервиса</span></article>
             <article class="metric"><b>43</b><span>человека в постоянном управлении</span></article>
           </div>
@@ -242,24 +774,63 @@
           <p class="eyebrow">Квалификация</p>
           <h2>Экспертиза на стыке бизнеса и технологий</h2>
           <div class="grid">
-            <article class="card"><h3>Стратегия и управление</h3><p>Антикризисный менеджмент; стратегическое планирование и управление; аналитика и оптимизация бизнес-процессов; финансовое моделирование и учёт.</p></article>
-            <article class="card"><h3>Продажи и сервис</h3><p>Организация системы продаж и маркетинга; проектные продажи и сложные переговоры; организация клиентского сервиса и технической поддержки.</p></article>
-            <article class="card"><h3>IT и автоматизация</h3><p>Внедрение IT-сервисов и автоматизация; CRM и ERP; разработка, аналитика, программирование агентов и разработка собственного SaaS.</p></article>
-            <article class="card"><h3>Стандарты и методики</h3><p>ISO 9000, ISO 9004, ISO 27001, ФЗ-152. Waterfall, Agile, Scrum, Kanban. SPIN-адаптация, экологичные продажи Завадского, AIDA, FAB.</p></article>
+            <article class="card">
+              <h3>Стратегия и управление</h3>
+              <p>
+                Антикризисный менеджмент; стратегическое планирование и управление; аналитика и
+                оптимизация бизнес-процессов; финансовое моделирование и учёт.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Продажи и сервис</h3>
+              <p>
+                Организация системы продаж и маркетинга; проектные продажи и сложные переговоры;
+                организация клиентского сервиса и технической поддержки.
+              </p>
+            </article>
+            <article class="card">
+              <h3>IT и автоматизация</h3>
+              <p>
+                Внедрение IT-сервисов и автоматизация; CRM и ERP; разработка, аналитика,
+                программирование агентов и разработка собственного SaaS.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Стандарты и методики</h3>
+              <p>
+                ISO 9000, ISO 9004, ISO 27001, ФЗ-152. Waterfall, Agile, Scrum, Kanban.
+                SPIN-адаптация, экологичные продажи Завадского, AIDA, FAB.
+              </p>
+            </article>
           </div>
           <div class="note">
             <p><b>CRM и ERP:</b> Bitrix24, AMO CRM, Oracle BS, Salesforce, MS Dynamics, 1C.</p>
-            <p><b>Аналитика:</b> Yandex Data Lens, Power BI, Google Data Studio, Google Sheets с макросами.</p>
-            <p><b>Управление проектами:</b> Jira, Confluence, Notion, Trello, Gantt Pro, Miro и другие.</p>
+            <p>
+              <b>Аналитика:</b> Yandex Data Lens, Power BI, Google Data Studio, Google Sheets с
+              макросами.
+            </p>
+            <p>
+              <b>Управление проектами:</b> Jira, Confluence, Notion, Trello, Gantt Pro, Miro и
+              другие.
+            </p>
             <p><b>Разработка:</b> Git, Figma, HTML, JavaScript, Node.js, Bitrix24 REST API.</p>
           </div>
           <details open>
             <summary>Личные качества (soft skills)</summary>
             <div>
               <ol>
-                <li><b>Лидерство.</b> Принимаю ключевые решения, обучаю, мотивирую, веду за собой. Формирую в команде зрелое отношение к профессиональному долгу.</li>
-                <li><b>Системность.</b> Вношу порядок и согласованность в любую работу. Работаю по PDCA и GTD. Эффективно работаю с большим объёмом информации.</li>
-                <li><b>Проницательность.</b> Аналитический склад ума и развитая эмпатия помогают лучше видеть главное в ситуациях и людях и действовать точнее.</li>
+                <li>
+                  <b>Лидерство.</b> Принимаю ключевые решения, обучаю, мотивирую, веду за собой.
+                  Формирую в команде зрелое отношение к профессиональному долгу.
+                </li>
+                <li>
+                  <b>Системность.</b> Вношу порядок и согласованность в любую работу. Работаю по
+                  PDCA и GTD. Эффективно работаю с большим объёмом информации.
+                </li>
+                <li>
+                  <b>Проницательность.</b> Аналитический склад ума и развитая эмпатия помогают лучше
+                  видеть главное в ситуациях и людях и действовать точнее.
+                </li>
               </ol>
               <p class="highlight">Модель менеджмента по PAEI: Администратор (pAei).</p>
             </div>
@@ -275,103 +846,283 @@
               <div class="role-meta"><b>5 лет</b>Исполнительный директор российского офиса</div>
               <div>
                 <h3>GMBH «Kubex Rus»</h3>
-                <p class="summary">Построение системы продаж с нуля, выход в лидеры рынка. В подчинении — 23 человека: продажи, клиентский сервис, маркетинг и техподдержка. <a href="https://vkvideo.ru/video-191992136_456239017" target="_blank" rel="noopener noreferrer">LeadFrog</a> — международная SaaS-платформа для конгрессно-выставочных мероприятий.</p>
-                <p class="highlight">Рост продаж на 300% три года подряд; 86% повторных продаж и NPS 94%; портфель регулярно более 260 выставок.</p>
-                <details><summary>Все достижения и функции</summary><div>
-                  <h4>Достижения</h4>
-                  <ol>
-                    <li>Создал самые сильные полностью удалённые отдел продаж и клиентский сервис среди конгрессно-выставочных IT-сервисов России и ЕврАзЭС.</li>
-                    <li>Обеспечил рост выручки на ключевых мероприятиях в период пандемии, мобилизации и санкций при снижении выставочной активности на 30% по отрасли.</li>
-                    <li>Наработки в области бизнес-аналитики легли в основу аналитического модуля сервиса и стали частью продукта.</li>
-                    <li>Занял лидирующую позицию по аналогичным технологическим рещениям среди конкурентов на крупнейших выставочных площадках страны — ЦВК «Экспоцентр» и ВЦ «Крокус Экспо».</li>
-                    <li>Преодолел несколько серьёзных кризисов, получил полную автономию в принятии стратегических решений; перешёл с позиции коммерческого директора на позицию управляющего директора.</li>
-                  </ol>
-                  <h4>Функции</h4>
-                  <ul>
-                    <li>Стратегия коммерческого развития, планирование и прогнозирование продаж, прибыли и расходов.</li>
-                    <li>Финансовая модель, маркетинговая стратегия и бюджет.</li>
-                    <li>Стандарты клиентского сервиса и техподдержки, процессы по ISO 27001.</li>
-                    <li>Участие в формировании и тестировании MVP; автоматизация процессов, CRM и автоворонки.</li>
-                    <li>Интеграция с организаторами выставок, постановка ТЗ, переговоры с ключевыми лицами площадок по РФ и ближнему зарубежью.</li>
-                    <li>Личные продажи крупным игрокам, координация направлений и контроль работы группы разработки.</li>
-                  </ul>
-                  <p><a href="https://docs.google.com/presentation/d/13SbJmHdo0cKXgCPyhcjREFOYJQ6R-OAyivh7zpFNrbo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Презентация LeadFrog</a> · <a href="https://podcast.ru/e/4DMbewjcGsG" target="_blank" rel="noopener noreferrer">Подкаст</a></p>
-                </div></details>
+                <p class="summary">
+                  Построение системы продаж с нуля, выход в лидеры рынка. В подчинении — 23
+                  человека: продажи, клиентский сервис, маркетинг и техподдержка.
+                  <a
+                    href="https://vkvideo.ru/video-191992136_456239017"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >LeadFrog</a
+                  >
+                  — международная SaaS-платформа для конгрессно-выставочных мероприятий.
+                </p>
+                <p class="highlight">
+                  Рост продаж на 300% три года подряд; 86% повторных продаж и NPS 94%; портфель
+                  регулярно более 260 выставок.
+                </p>
+                <details>
+                  <summary>Все достижения и функции</summary>
+                  <div>
+                    <h4>Достижения</h4>
+                    <ol>
+                      <li>
+                        Создал самые сильные полностью удалённые отдел продаж и клиентский сервис
+                        среди конгрессно-выставочных IT-сервисов России и ЕврАзЭС.
+                      </li>
+                      <li>
+                        Обеспечил рост выручки на ключевых мероприятиях в период пандемии,
+                        мобилизации и санкций при снижении выставочной активности на 30% по отрасли.
+                      </li>
+                      <li>
+                        Наработки в области бизнес-аналитики легли в основу аналитического модуля
+                        сервиса и стали частью продукта.
+                      </li>
+                      <li>
+                        Занял лидирующую позицию по аналогичным технологическим рещениям среди
+                        конкурентов на крупнейших выставочных площадках страны — ЦВК «Экспоцентр» и
+                        ВЦ «Крокус Экспо».
+                      </li>
+                      <li>
+                        Преодолел несколько серьёзных кризисов, получил полную автономию в принятии
+                        стратегических решений; перешёл с позиции коммерческого директора на позицию
+                        управляющего директора.
+                      </li>
+                    </ol>
+                    <h4>Функции</h4>
+                    <ul>
+                      <li>
+                        Стратегия коммерческого развития, планирование и прогнозирование продаж,
+                        прибыли и расходов.
+                      </li>
+                      <li>Финансовая модель, маркетинговая стратегия и бюджет.</li>
+                      <li>Стандарты клиентского сервиса и техподдержки, процессы по ISO 27001.</li>
+                      <li>
+                        Участие в формировании и тестировании MVP; автоматизация процессов, CRM и
+                        автоворонки.
+                      </li>
+                      <li>
+                        Интеграция с организаторами выставок, постановка ТЗ, переговоры с ключевыми
+                        лицами площадок по РФ и ближнему зарубежью.
+                      </li>
+                      <li>
+                        Личные продажи крупным игрокам, координация направлений и контроль работы
+                        группы разработки.
+                      </li>
+                    </ul>
+                    <p>
+                      <a
+                        href="https://docs.google.com/presentation/d/13SbJmHdo0cKXgCPyhcjREFOYJQ6R-OAyivh7zpFNrbo/edit?usp=sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Презентация LeadFrog</a
+                      >
+                      ·
+                      <a
+                        href="https://podcast.ru/e/4DMbewjcGsG"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Подкаст</a
+                      >
+                    </p>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="role">
               <div class="role-meta"><b>6 лет</b>Коммерческий директор — бизнес-консультант</div>
               <div>
                 <h3>ADA Aero</h3>
-                <p class="summary">Проектная работа для аэрокосмического стартапа: анализ перспектив и рисков, документация для инвестиционных и грантовых программ, бизнес-планы, финансовые модели и консультативная поддержка.</p>
-                <p class="highlight">Обеспечил резидентство в ПОЭЗ «Ульяновск» для создания R&amp;D-лаборатории.</p>
-                <details><summary>Все достижения и функции</summary><div>
-                  <p>ADA Aero ориентирована на разработку и производство первого в мире eVTOL-конвертоплана на трикоптерной схеме. 90% узлов собственного производства; универсальная замена нескольким типам дронов.</p>
-                  <ol>
-                    <li>Обеспечил получение резидентства в ПОЭЗ «Ульяновск».</li>
-                    <li>В кооперации с <a href="https://www.youtube.com/watch?v=uav7C6rah7k" target="_blank" rel="noopener noreferrer">Ларсом Флоттронгом</a> разработал бизнес-план и финансовую модель по международным стандартам.</li>
-                  </ol>
-                  <p>Изучение и подготовка участия в инвестиционных и грантовых программах на этапе поиска финансирования, участие в переговорах с инвесторами в роли эксперта, экспертно-консультативная поддержка.</p>
-                  <p><a href="https://www.ada.aero/ru" target="_blank" rel="noopener noreferrer">Сайт ADA Aero</a></p>
-                </div></details>
+                <p class="summary">
+                  Проектная работа для аэрокосмического стартапа: анализ перспектив и рисков,
+                  документация для инвестиционных и грантовых программ, бизнес-планы, финансовые
+                  модели и консультативная поддержка.
+                </p>
+                <p class="highlight">
+                  Обеспечил резидентство в ПОЭЗ «Ульяновск» для создания R&amp;D-лаборатории.
+                </p>
+                <details>
+                  <summary>Все достижения и функции</summary>
+                  <div>
+                    <p>
+                      ADA Aero ориентирована на разработку и производство первого в мире
+                      eVTOL-конвертоплана на трикоптерной схеме. 90% узлов собственного
+                      производства; универсальная замена нескольким типам дронов.
+                    </p>
+                    <ol>
+                      <li>Обеспечил получение резидентства в ПОЭЗ «Ульяновск».</li>
+                      <li>
+                        В кооперации с
+                        <a
+                          href="https://www.youtube.com/watch?v=uav7C6rah7k"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          >Ларсом Флоттронгом</a
+                        >
+                        разработал бизнес-план и финансовую модель по международным стандартам.
+                      </li>
+                    </ol>
+                    <p>
+                      Изучение и подготовка участия в инвестиционных и грантовых программах на этапе
+                      поиска финансирования, участие в переговорах с инвесторами в роли эксперта,
+                      экспертно-консультативная поддержка.
+                    </p>
+                    <p>
+                      <a href="https://www.ada.aero/ru" target="_blank" rel="noopener noreferrer"
+                        >Сайт ADA Aero</a
+                      >
+                    </p>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="role">
               <div class="role-meta"><b>2,5 года</b>Директор по развитию</div>
               <div>
                 <h3>ООО «Геобурстрой»</h3>
-                <p class="summary">Развитие продаж и систематизация бизнес-процессов в компании земельно-строительных работ. В подчинении — 20 человек: руководители отделов и направлений, менеджеры и специалисты.</p>
-                <p class="highlight">База более 600 подрядчиков; подготовка коммерческого предложения ускорена с трёх дней до одного часа.</p>
-                <details><summary>Все достижения и функции</summary><div>
-                  <ol>
-                    <li>В пандемию сохранил команду, оптимизировал расходы, перевёл процессы на удалённую работу и обеспечил рост продаж.</li>
-                    <li>Освоил специфику геодезии, земельных, буровых, свайных и шпунтовых работ; организовал внутреннюю школу обучения сложному продукту.</li>
-                    <li>Разработал поисковую базу по более чем 600 подрядчикам РФ с рейтингами качества и ценовой конкурентности, подбором техники по регионам.</li>
-                    <li>Внедрил контроль качества звонков, задач и CRM, единые принципы работы с задачами.</li>
-                    <li>Внедрил финмодель с фондами, безокладную мотивацию и метрики по каждому отделу и направлению.</li>
-                    <li>Разработал технологию экспертных продаж для сложного продукта и трёхсторонних переговоров.</li>
-                  </ol>
-                  <p>Функции: увеличение продаж и снижение расходов; стратегическое планирование; развитие партнёрской сети; координация коммерческого блока и HR; переговоры с ключевыми контрагентами; автоматизация и аналитические отчёты. При запуске отдела продаж — книга продаж, технология и скрипты, найм, адаптация, обучение, CRM, КП, презентации, статистика и регулярное сопровождение менеджеров.</p>
-                </div></details>
+                <p class="summary">
+                  Развитие продаж и систематизация бизнес-процессов в компании земельно-строительных
+                  работ. В подчинении — 20 человек: руководители отделов и направлений, менеджеры и
+                  специалисты.
+                </p>
+                <p class="highlight">
+                  База более 600 подрядчиков; подготовка коммерческого предложения ускорена с трёх
+                  дней до одного часа.
+                </p>
+                <details>
+                  <summary>Все достижения и функции</summary>
+                  <div>
+                    <ol>
+                      <li>
+                        В пандемию сохранил команду, оптимизировал расходы, перевёл процессы на
+                        удалённую работу и обеспечил рост продаж.
+                      </li>
+                      <li>
+                        Освоил специфику геодезии, земельных, буровых, свайных и шпунтовых работ;
+                        организовал внутреннюю школу обучения сложному продукту.
+                      </li>
+                      <li>
+                        Разработал поисковую базу по более чем 600 подрядчикам РФ с рейтингами
+                        качества и ценовой конкурентности, подбором техники по регионам.
+                      </li>
+                      <li>
+                        Внедрил контроль качества звонков, задач и CRM, единые принципы работы с
+                        задачами.
+                      </li>
+                      <li>
+                        Внедрил финмодель с фондами, безокладную мотивацию и метрики по каждому
+                        отделу и направлению.
+                      </li>
+                      <li>
+                        Разработал технологию экспертных продаж для сложного продукта и
+                        трёхсторонних переговоров.
+                      </li>
+                    </ol>
+                    <p>
+                      Функции: увеличение продаж и снижение расходов; стратегическое планирование;
+                      развитие партнёрской сети; координация коммерческого блока и HR; переговоры с
+                      ключевыми контрагентами; автоматизация и аналитические отчёты. При запуске
+                      отдела продаж — книга продаж, технология и скрипты, найм, адаптация, обучение,
+                      CRM, КП, презентации, статистика и регулярное сопровождение менеджеров.
+                    </p>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="role">
               <div class="role-meta"><b>Экс-учредитель</b>Управление и развитие</div>
               <div>
                 <h3>ООО «Группа Е4»</h3>
-                <p class="summary">Аудит и внедрение системы продаж, автоматизация бизнес-процессов и бизнес-аналитика. Управление сотрудниками в формате аутсорсинга в продажах, маркетинге, производстве и HR.</p>
-                <details><summary>Достижения и направления работы</summary><div>
-                  <ul>
-                    <li>Ряд региональных компаний малого и среднего бизнеса с выстроенной системой продаж.</li>
-                    <li>Внедрение систем продаж в HoReCa, телекоммуникациях, рекламе, IT, производстве и других отраслях.</li>
-                    <li>С нуля разработан сервис организации, учёта, контроля и планирования услуг по обслуживанию офлайн-информационных ресурсов муниципальной ГУК «Краснодар».</li>
-                    <li>Сформирована технология развертывания системы продаж и диагностики по 12 показателям.</li>
-                    <li>Опыт приглашённого бизнес-тренера по экспертным продажам и построению системных отделов продаж.</li>
-                  </ul>
-                  <p>Разработка стратегий развития коммерческих структур, контроль бюджета и финансовых рисков, поиск клиентов и партнёров.</p>
-                </div></details>
+                <p class="summary">
+                  Аудит и внедрение системы продаж, автоматизация бизнес-процессов и
+                  бизнес-аналитика. Управление сотрудниками в формате аутсорсинга в продажах,
+                  маркетинге, производстве и HR.
+                </p>
+                <details class="no-divider">
+                  <summary>Достижения и направления работы</summary>
+                  <div>
+                    <ul>
+                      <li>
+                        Ряд региональных компаний малого и среднего бизнеса с выстроенной системой
+                        продаж.
+                      </li>
+                      <li>
+                        Внедрение систем продаж в HoReCa, телекоммуникациях, рекламе, IT,
+                        производстве и других отраслях.
+                      </li>
+                      <li>
+                        С нуля разработан сервис организации, учёта, контроля и планирования услуг
+                        по обслуживанию офлайн-информационных ресурсов муниципальной ГУК
+                        «Краснодар».
+                      </li>
+                      <li>
+                        Сформирована технология развертывания системы продаж и диагностики по 12
+                        показателям.
+                      </li>
+                      <li>
+                        Опыт приглашённого бизнес-тренера по экспертным продажам и построению
+                        системных отделов продаж.
+                      </li>
+                    </ul>
+                    <p>
+                      Разработка стратегий развития коммерческих структур, контроль бюджета и
+                      финансовых рисков, поиск клиентов и партнёров.
+                    </p>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="role">
               <div class="role-meta"><b>Руководитель направления</b>Крупный B2B-сегмент, ЮФО</div>
               <div>
                 <h3>ПАО «Ростелеком»</h3>
-                <p class="summary">Управление направлением работы с крупным корпоративным B2B-сегментом. В постоянном подчинении — 43 человека: руководители групп, менеджеры по ключевым клиентам и специалисты.</p>
-                <p class="highlight">При переходе к облачным услугам год завершён с профицитом 7% вместо прогнозируемого дефицита.</p>
-                <details><summary>Все достижения, функции и проекты</summary><div>
-                  <ol>
-                    <li>Повышен от руководителя группы до руководителя направления по итогам первого месяца; зачислен в кадровый резерв компании.</li>
-                    <li>При увеличении плана по облачным услугам на 15% и прогнозе дефицита 27% к прошлому году проведены изменения в структуре и развитии компетенций продаж.</li>
-                    <li>Оптимизирована численность и структура, внедрены CRM, регламенты взаимодействия и оперативно-прикладное обучение.</li>
-                    <li>Зачислен в региональный управленческий резерв.</li>
-                  </ol>
-                  <p>Функции: планирование и прогнозирование продаж, контроль исполнения, отчётность, анализ эффективности, оптимизация процессов, мотивация и обучение, развитие отношений с клиентами.</p>
-                  <p>Ключевые проекты: продажа новых высокотехнологичных услуг, минимизация оттока, развитие продаж MVNO, корпоративные семинары. Портфельные клиенты: ФГУП «Почта России», «Роснефть», «Эльдорадо», ВТБ24, «Лукойл-нефтепродукт», РЖД, Сбербанк и другие.</p>
-                </div></details>
+                <p class="summary">
+                  Управление направлением работы с крупным корпоративным B2B-сегментом. В постоянном
+                  подчинении — 43 человека: руководители групп, менеджеры по ключевым клиентам и
+                  специалисты.
+                </p>
+                <p class="highlight">
+                  При переходе к облачным услугам год завершён с профицитом 7% вместо
+                  прогнозируемого дефицита.
+                </p>
+                <details>
+                  <summary>Все достижения, функции и проекты</summary>
+                  <div>
+                    <ol>
+                      <li>
+                        Повышен от руководителя группы до руководителя направления по итогам первого
+                        месяца; зачислен в кадровый резерв компании.
+                      </li>
+                      <li>
+                        При увеличении плана по облачным услугам на 15% и прогнозе дефицита 27% к
+                        прошлому году проведены изменения в структуре и развитии компетенций продаж.
+                      </li>
+                      <li>
+                        Оптимизирована численность и структура, внедрены CRM, регламенты
+                        взаимодействия и оперативно-прикладное обучение.
+                      </li>
+                      <li>Зачислен в региональный управленческий резерв.</li>
+                    </ol>
+                    <p>
+                      Функции: планирование и прогнозирование продаж, контроль исполнения,
+                      отчётность, анализ эффективности, оптимизация процессов, мотивация и обучение,
+                      развитие отношений с клиентами.
+                    </p>
+                    <p>
+                      Ключевые проекты: продажа новых высокотехнологичных услуг, минимизация оттока,
+                      развитие продаж MVNO, корпоративные семинары. Портфельные клиенты: ФГУП «Почта
+                      России», «Роснефть», «Эльдорадо», ВТБ24, «Лукойл-нефтепродукт», РЖД, Сбербанк
+                      и другие.
+                    </p>
+                  </div>
+                </details>
               </div>
             </article>
           </div>
-          <p class="note"><b>Другие коммерческие проекты и компании:</b> телеком, IT, HoReCa, FMCG, реклама, авиация и другие сферы.</p>
+          <p class="note">
+            <b>Другие коммерческие проекты и компании:</b> телеком, IT, HoReCa, FMCG, реклама,
+            авиация и другие сферы.
+          </p>
         </div>
       </section>
       <section id="education">
@@ -381,14 +1132,25 @@
             <h2>Право, языки и технологии</h2>
             <ul>
               <li>КГУКИ, юридический факультет — юриспруденция / юрист.</li>
-              <li>КГУКИ, факультет иностранных языков — переводчик английского языка в сфере профессиональной коммуникации.</li>
+              <li>
+                КГУКИ, факультет иностранных языков — переводчик английского языка в сфере
+                профессиональной коммуникации.
+              </li>
               <li>Муниципальный Центр образования — оператор-программист.</li>
             </ul>
           </div>
           <div>
             <h3>Повышение квалификации</h3>
-            <p>Более 20 курсов с 2006 года по настоящее время: ISO 9000 «Системы менеджмента качества», ISO 9004 «Менеджмент для достижения устойчивого успеха организации», Software Development, Data Scientist, Risk Management in Developing Projects, Agile, Kanban, Scrum, Time Management, Quality and Efficiency of Processes, Business Planning, Portfolios and Programs и другие.</p>
-            <p>Участник корпоративных поединков по В. Тарасову, множества корпоративных тренингов.</p>
+            <p>
+              Более 20 курсов с 2006 года по настоящее время: ISO 9000 «Системы менеджмента
+              качества», ISO 9004 «Менеджмент для достижения устойчивого успеха организации»,
+              Software Development, Data Scientist, Risk Management in Developing Projects, Agile,
+              Kanban, Scrum, Time Management, Quality and Efficiency of Processes, Business
+              Planning, Portfolios and Programs и другие.
+            </p>
+            <p>
+              Участник корпоративных поединков по В. Тарасову, множества корпоративных тренингов.
+            </p>
           </div>
         </div>
       </section>
@@ -398,20 +1160,68 @@
           <h2>Люди, давшие важный опыт</h2>
           <div class="mentors">
             <article class="mentor">
-              <img class="photo-slot" src="assets/lars.jpg" alt="Ларс Флоттронг" />
-              <div><h3>Ларс Флоттронг</h3><p>Москва — Берлин. 13 лет финансовый директор международных компаний. Эксперт по развитию бизнеса, корпоративной и цифровой трансформации, бизнес-консалтингу и инновациям; бизнес-ангел, наставник стартапов, спикер TEDx и приглашённый лектор МГИМО.</p></div>
+              <img
+                class="photo-slot"
+                src="assets/lars.png"
+                alt="Ларс Флоттронг"
+                data-photo="lars.png"
+              />
+              <div>
+                <h3>Ларс Флоттронг</h3>
+                <p>
+                  Москва — Берлин. 13 лет финансовый директор международных компаний. Эксперт по
+                  развитию бизнеса, корпоративной и цифровой трансформации, бизнес-консалтингу и
+                  инновациям; бизнес-ангел, наставник стартапов, спикер TEDx и приглашённый лектор
+                  МГИМО.
+                </p>
+              </div>
             </article>
             <article class="mentor">
-              <img class="photo-slot" src="assets/sasha.jpg" alt="Александр Милевский" />
-              <div><h3>Александр Милевский</h3><p>Москва. Сооснователь и руководитель ADA Aero — компании по разработке и производству высокотехнологичной промышленной продукции полного цикла в сфере беспилотных летательных аппаратов.</p></div>
+              <img
+                class="photo-slot"
+                src="assets/sasha.png"
+                alt="Александр Милевский"
+                data-photo="sasha.png"
+              />
+              <div>
+                <h3>Александр Милевский</h3>
+                <p>
+                  Москва. Сооснователь и руководитель ADA Aero — компании по разработке и
+                  производству высокотехнологичной промышленной продукции полного цикла в сфере
+                  беспилотных летательных аппаратов.
+                </p>
+              </div>
             </article>
             <article class="mentor">
-              <img class="photo-slot" src="assets/tigran.jpg" alt="Тигран Айвазян" />
-              <div><h3>Тигран Айвазян</h3><p>Лондон. Senior Linux Kernel Architect, физик-теоретик, доктор наук. Разрабатывает мультинейросетевую систему Sigma AI.</p></div>
+              <img
+                class="photo-slot"
+                src="assets/tigran.png"
+                alt="Тигран Айвазян"
+                data-photo="tigran.png"
+              />
+              <div>
+                <h3>Тигран Айвазян</h3>
+                <p>
+                  Лондон. Senior Linux Kernel Architect, физик-теоретик, доктор наук. Разрабатывает
+                  мультинейросетевую систему Sigma AI.
+                </p>
+              </div>
             </article>
             <article class="mentor">
-              <img class="photo-slot" src="assets/andrei.jpg" alt="Андрей Курилов" />
-              <div><h3>Андрей Курилов</h3><p>Лейпциг — Краснодар. В прошлом генеральный директор международной выставочной компании, основатель крупнейшей сельскохозяйственной выставки России; инвестор и основатель SaaS-сервиса цифровизации выставочной активности.</p></div>
+              <img
+                class="photo-slot"
+                src="assets/andrei.png"
+                alt="Андрей Курилов"
+                data-photo="andrei.png"
+              />
+              <div>
+                <h3>Андрей Курилов</h3>
+                <p>
+                  Лейпциг — Краснодар. В прошлом генеральный директор международной выставочной
+                  компании, основатель крупнейшей сельскохозяйственной выставки России; инвестор и
+                  основатель SaaS-сервиса цифровизации выставочной активности.
+                </p>
+              </div>
             </article>
           </div>
         </div>
@@ -421,16 +1231,54 @@
           <p class="eyebrow">Опыт сотрудничества</p>
           <h2>Отзывы</h2>
           <div class="feedback-audio">
-            <article class="audio-review"><h3>Аудиоотзыв 01</h3><audio controls preload="metadata"><source src="assets/brifsessionfeedback.ogg" type="audio/ogg" />Ваш браузер не поддерживает воспроизведение аудио.</audio></article>
-            <article class="audio-review"><h3>Аудиоотзыв 02</h3><audio controls preload="metadata"><source src="assets/osdeep.mp3" type="audio/mpeg" />Ваш браузер не поддерживает воспроизведение аудио.</audio></article>
-            <article class="audio-review"><h3>Аудиоотзыв 03</h3><audio controls preload="metadata"><source src="assets/finans.ogg" type="audio/ogg" />Ваш браузер не поддерживает воспроизведение аудио.</audio></article>
+            <article class="audio-review">
+              <h3>Аудиоотзыв 01</h3>
+              <audio controls preload="metadata">
+                <source src="assets/brifsessionfeedback.ogg" type="audio/ogg" />
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </article>
+            <article class="audio-review">
+              <h3>Аудиоотзыв 02</h3>
+              <audio controls preload="metadata">
+                <source src="assets/osdeep.mp3" type="audio/mpeg" />
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </article>
+            <article class="audio-review">
+              <h3>Аудиоотзыв 03</h3>
+              <audio controls preload="metadata">
+                <source src="assets/finans.ogg" type="audio/ogg" />
+                Ваш браузер не поддерживает воспроизведение аудио.
+              </audio>
+            </article>
           </div>
           <div class="written-feedback" aria-label="Письменные отзывы">
-            <img src="assets/feedback/fb1.png" alt="Отзыв" loading="lazy" />
-            <img src="assets/feedback/fb2.png" alt="Отзыв" loading="lazy" />
-            <img src="assets/feedback/fb3.png" alt="Отзыв" loading="lazy" />
-            <img src="assets/feedback/fb4.png" alt="Отзыв" loading="lazy" />
-            <img src="assets/feedback/fb5.png" alt="Отзыв" loading="lazy" />
+            <img
+              src="assets/feedback/fb1.png"
+              alt="Отзыв: лучшее решение за последнее время было обратиться к Владу за УТП; очень круто получилось"
+              loading="lazy"
+            />
+            <img
+              src="assets/feedback/fb2.png"
+              alt="Отзыв о консультации: она очень помогла, особенно разбор кейса"
+              loading="lazy"
+            />
+            <img
+              src="assets/feedback/fb3.png"
+              alt="Отзыв: огромная благодарность и искренняя рекомендация"
+              loading="lazy"
+            />
+            <img
+              src="assets/feedback/fb4.png"
+              alt="Отзыв о профессиональном предложении и доверии к компетенциям Владислава"
+              loading="lazy"
+            />
+            <img
+              src="assets/feedback/fb5.png"
+              alt="Отзыв с благодарностью за ясный разбор и профессиональный подход"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
@@ -439,13 +1287,34 @@
       <div class="wrap">
         <p class="eyebrow" style="color: #a9cfc1">Контакты</p>
         <h2>Открыт к профессиональному диалогу</h2>
-        <p>По вопросам коммерческого развития, системного управления, IT, аналитики и внедрения ИИ.</p>
-        <a class="button" href="https://t.me/vladwv" target="_blank" rel="noopener noreferrer">@vladwv в Telegram</a>
+        <p>
+          По вопросам коммерческого развития, системного управления, IT, аналитики и внедрения ИИ.
+        </p>
+        <a class="button" href="https://t.me/vladwv" target="_blank" rel="noopener noreferrer"
+          >@vladwv в Telegram</a
+        >
       </div>
     </section>
     <div class="resume-download">
       <a href="assets/vupogorelov_resume.pdf" download="vupogorelov_resume.pdf">
-        <svg viewBox="0 0 25 29" fill="none" aria-hidden="true"><path d="M4 1h11l7 7v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" /><path d="M15 1v7h7" stroke="currentColor" stroke-width="1.5" /><text x="4" y="20" fill="currentColor" font-family="Arial,sans-serif" font-size="7" font-weight="700">PDF</text></svg>
+        <svg viewBox="0 0 25 29" fill="none" aria-hidden="true">
+          <path
+            d="M4 1h11l7 7v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path d="M15 1v7h7" stroke="currentColor" stroke-width="1.5" />
+          <text
+            x="4"
+            y="20"
+            fill="currentColor"
+            font-family="Arial,sans-serif"
+            font-size="7"
+            font-weight="700"
+          >
+            PDF
+          </text>
+        </svg>
         <span>Скачать резюме</span>
       </a>
     </div>
@@ -460,7 +1329,9 @@
         let active = 0;
         const show = (index) => {
           active = (index + slides.length) % slides.length;
-          slides.forEach((slide, position) => slide.classList.toggle("active", position === active));
+          slides.forEach((slide, position) =>
+            slide.classList.toggle("active", position === active),
+          );
           dots.forEach((dot, position) => dot.classList.toggle("active", position === active));
         };
         carousel.querySelector(".prev").addEventListener("click", () => show(active - 1));
@@ -486,16 +1357,26 @@
             links.classList.remove("is-open");
           }
         });
-        if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          const revealTargets = document.querySelectorAll("main > section:not(.hero) .eyebrow, main > section:not(.hero) h2, .metric, .card, .role, .education > div, .mentor, .audio-review, .written-feedback img, #contacts > .wrap, .resume-download");
-          const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+
+        if (
+          "IntersectionObserver" in window &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          const revealTargets = document.querySelectorAll(
+            "main > section:not(.hero) .eyebrow, main > section:not(.hero) h2, .metric, .card, .role, .education > div, .mentor, .audio-review, .written-feedback img, #contacts > .wrap, .resume-download",
+          );
+          const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+          );
+
           revealTargets.forEach((element, index) => {
             element.classList.add("scroll-reveal");
             element.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
